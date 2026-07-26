@@ -1,0 +1,16 @@
+@echo off
+where py >nul 2>nul
+if %errorlevel%==0 (
+    set "PYTHON_CMD=py"
+    exit /b 0
+)
+
+where python >nul 2>nul
+if %errorlevel%==0 (
+    set "PYTHON_CMD=python"
+    exit /b 0
+)
+
+echo Python was not found.
+echo Install Python, then run this file again.
+exit /b 1

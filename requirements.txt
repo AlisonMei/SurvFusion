@@ -1,10 +1,19 @@
-streamlit
-pandas
-numpy
-scikit-learn
-scikit-survival==0.28.0
-lifelines
-torch
-joblib
-openpyxl
-matplotlib
+@echo off
+chcp 65001 >nul
+cd /d "%~dp0.."
+call "%~dp0_python_env.bat"
+if errorlevel 1 goto :error
+
+%PYTHON_CMD% scripts\04_summarize_clinical_data.py
+if errorlevel 1 goto :error
+
+echo.
+echo Clinical summary completed.
+pause
+exit /b 0
+
+:error
+echo.
+echo Clinical summary failed.
+pause
+exit /b 1
