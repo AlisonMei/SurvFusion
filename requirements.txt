@@ -1,0 +1,10 @@
+streamlit
+pandas
+numpy
+scikit-learn
+scikit-survival==0.28.0
+lifelines
+torch
+joblib
+openpyxl
+matplotlib
